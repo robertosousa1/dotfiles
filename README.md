@@ -47,7 +47,7 @@ resumo:
 | Comunicação | WhatsApp, Slack, Discord, Zoom, Teams |
 | Produtividade | Word, Excel, PowerPoint, Outlook, OneDrive, Notion, Obsidian |
 | Mídia | Spotify |
-| IA / Assistentes | Claude, ChatGPT, Gemini |
+| IA / Assistentes | Claude, ChatGPT, Gemini, Grok Bot |
 | Editores / IDEs | VS Code, Android Studio, DataGrip |
 | Ferramentas de dev | Docker, Postman, Insomnia, MongoDB Compass, DevToys |
 | CLIs de cloud/infra | AWS CLI, Azure CLI, Terraform, Helm, kubectl, Argo CD, Railway |
