@@ -814,7 +814,7 @@ show_summary() {
 while true; do
   header "Main Menu"
 
-  CHOICE=$(gum choose \
+  CHOICE=$(gum choose --height=11 \
     "Applications" \
     "AI Assistants" \
     "Cloud" \
