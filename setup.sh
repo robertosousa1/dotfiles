@@ -598,6 +598,7 @@ show_python() {
 # Global NPM Packages
 # ─────────────────────────────────────────
 
+# Entries may use "Display Name|package" when the label differs from the package.
 NPM_ITEMS=(
   "yarn"
   "pnpm"
@@ -612,7 +613,7 @@ NPM_ITEMS=(
   "ntl"
   "serverless"
   "vercel"
-  "wrangler"
+  "Wrangler (Cloudflare)|wrangler"
 )
 
 show_npm() {
@@ -627,11 +628,14 @@ show_npm() {
   local installed_labels=()
   local available_labels=()
 
-  for pkg in "${NPM_ITEMS[@]}"; do
+  local entry pkg label
+  for entry in "${NPM_ITEMS[@]}"; do
+    label="${entry%%|*}"
+    pkg="${entry##*|}"
     if is_npm_pkg "$pkg"; then
-      installed_labels+=("$pkg")
+      installed_labels+=("$label")
     else
-      available_labels+=("$pkg")
+      available_labels+=("$label")
     fi
   done
 
@@ -658,16 +662,23 @@ show_npm() {
   [ -z "$selected" ] && return
 
   local to_install=()
-  while IFS= read -r pkg; do
-    to_install+=("$pkg")
+  while IFS= read -r label; do
+    for entry in "${NPM_ITEMS[@]}"; do
+      if [ "${entry%%|*}" = "$label" ]; then
+        to_install+=("$entry")
+        break
+      fi
+    done
   done <<< "$selected"
 
   echo ""
   _PROGRESS_CURRENT=0
   _PROGRESS_TOTAL=${#to_install[@]}
 
-  for pkg in "${to_install[@]}"; do
-    _run_install "$pkg" npm install -g "$pkg"
+  for entry in "${to_install[@]}"; do
+    label="${entry%%|*}"
+    pkg="${entry##*|}"
+    _run_install "$label" npm install -g "$pkg"
   done
 
   echo ""
