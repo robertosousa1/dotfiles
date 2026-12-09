@@ -68,7 +68,7 @@ A lista completa está no próprio script, organizada em seções comentadas.
 
 ### Cloudflare (Workers e R2)
 
-Selecione `wrangler` em **Global NPM Packages** para instalar a CLI globalmente
+Selecione **Wrangler (Cloudflare)** em **Global NPM Packages** para instalar a CLI globalmente
 via npm. É necessário ter Node.js/npm disponível no terminal; o setup oferece
 nvm e Node.js LTS em **Node.js Ecosystem**.
 
