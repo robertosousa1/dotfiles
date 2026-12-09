@@ -66,6 +66,26 @@ Ao final, exibe um resumo:
 
 A lista completa está no próprio script, organizada em seções comentadas.
 
+### Cloudflare (Workers e R2)
+
+Selecione `wrangler` em **Global NPM Packages** para instalar a CLI globalmente
+via npm. É necessário ter Node.js/npm disponível no terminal; o setup oferece
+nvm e Node.js LTS em **Node.js Ecosystem**.
+
+Após instalar, autentique sua conta e consulte recursos de diferentes projetos
+sem adicionar dependências aos repositórios:
+
+```bash
+wrangler login
+wrangler r2 bucket list
+wrangler r2 bucket info NOME_DO_BUCKET
+wrangler deployments list --name NOME_DO_WORKER
+wrangler versions list --name NOME_DO_WORKER
+```
+
+Com nvm, os pacotes globais ficam associados à versão ativa do Node; ao trocar
+de versão, pode ser necessário instalar o Wrangler novamente.
+
 ## O que exige ação manual
 
 Alguns itens não podem ser automatizados e aparecem no resumo final como
