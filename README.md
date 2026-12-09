@@ -58,7 +58,7 @@ Ao final, exibe um resumo:
 | IA / Assistentes | Claude, ChatGPT, Gemini, Grok Bot |
 | Editores / IDEs | VS Code, Android Studio, DataGrip |
 | Ferramentas de dev | Docker, Postman, Insomnia, MongoDB Compass, DevToys |
-| CLIs de cloud/infra | AWS CLI, Azure CLI, Terraform, Helm, kubectl, Argo CD, Railway |
+| CLIs de cloud/infra | AWS CLI, Azure CLI, Terraform, Doppler, Helm, kubectl, Argo CD, Railway |
 | Linguagens / runtimes | nvm, yarn, pnpm, OpenJDK, CocoaPods |
 | Testes mobile | Maestro (E2E para iOS/Android) |
 | Terminal | Git, GitHub CLI, Oh My Zsh + Spaceship |
@@ -112,6 +112,10 @@ use `brew search <nome>` ou consulte [formulae.brew.sh](https://formulae.brew.sh
 Adicionar, remover ou comentar linhas é o suficiente para personalizar a lista.
 
 ## Observações técnicas
+
+**Doppler CLI** é instalado pelo tap oficial `dopplerhq/cli/doppler`, com
+`gnupg` para verificação de assinaturas, conforme a
+[documentação oficial](https://docs.doppler.com/docs/install-cli).
 
 **CocoaPods** é instalado via `brew install cocoapods` em vez do método oficial
 (`gem install cocoapods`). O Ruby incluído no macOS Sequoia (2.6) é antigo

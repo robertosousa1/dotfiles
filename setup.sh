@@ -357,6 +357,7 @@ app_is_installed() {
     special)
       case "$id" in
         aws)          is_cmd aws ;;
+        doppler)      is_formula_installed "doppler" || is_cmd doppler ;;
         nvm)          [ -s "$HOME/.nvm/nvm.sh" ] ;;
         node-lts)     [ -s "$HOME/.nvm/nvm.sh" ] && source "$HOME/.nvm/nvm.sh" && nvm which default &>/dev/null ;;
         virtualenv)   is_cmd virtualenv ;;
@@ -380,6 +381,8 @@ install_app() {
       case "$id" in
         aws)
           do_install_cmd "$name" "curl -s 'https://awscli.amazonaws.com/AWSCLIV2.pkg' -o /tmp/AWSCLIV2.pkg && sudo installer -pkg /tmp/AWSCLIV2.pkg -target /" ;;
+        doppler)
+          do_install_cmd "$name" "brew install gnupg && brew install dopplerhq/cli/doppler" ;;
         node-lts)
           do_install_cmd "$name" \
             "source \"\$HOME/.nvm/nvm.sh\" && nvm install --lts && nvm alias default \$(node --version)" ;;
@@ -524,6 +527,7 @@ CLOUD_ITEMS=(
   "AWS CLI v2|special|aws"
   "AWS VPN Client|cask|aws-vpn-client"
   "Terraform|brew|terraform"
+  "Doppler CLI|special|doppler"
   "Helm|brew|helm"
   "Argo CD CLI|brew|argocd"
   "Railway CLI|brew|railway"
