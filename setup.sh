@@ -613,6 +613,7 @@ NPM_ITEMS=(
   "ntl"
   "serverless"
   "vercel"
+  "wrangler"
 )
 
 show_npm() {
