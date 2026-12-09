@@ -358,6 +358,7 @@ app_is_installed() {
       case "$id" in
         aws)          is_cmd aws ;;
         doppler)      is_formula_installed "doppler" || is_cmd doppler ;;
+        terraform)    is_formula_installed "terraform" || is_cmd terraform ;;
         nvm)          [ -s "$HOME/.nvm/nvm.sh" ] ;;
         node-lts)     [ -s "$HOME/.nvm/nvm.sh" ] && source "$HOME/.nvm/nvm.sh" && nvm which default &>/dev/null ;;
         virtualenv)   is_cmd virtualenv ;;
@@ -383,6 +384,8 @@ install_app() {
           do_install_cmd "$name" "curl -s 'https://awscli.amazonaws.com/AWSCLIV2.pkg' -o /tmp/AWSCLIV2.pkg && sudo installer -pkg /tmp/AWSCLIV2.pkg -target /" ;;
         doppler)
           do_install_cmd "$name" "brew install gnupg && brew install dopplerhq/cli/doppler" ;;
+        terraform)
+          do_install_cmd "$name" "brew tap hashicorp/tap && brew install hashicorp/tap/terraform" ;;
         node-lts)
           do_install_cmd "$name" \
             "source \"\$HOME/.nvm/nvm.sh\" && nvm install --lts && nvm alias default \$(node --version)" ;;
@@ -526,7 +529,7 @@ NODE_ITEMS=(
 CLOUD_ITEMS=(
   "AWS CLI v2|special|aws"
   "AWS VPN Client|cask|aws-vpn-client"
-  "Terraform|brew|terraform"
+  "Terraform|special|terraform"
   "Doppler CLI|special|doppler"
   "Helm|brew|helm"
   "Argo CD CLI|brew|argocd"

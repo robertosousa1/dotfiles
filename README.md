@@ -113,6 +113,10 @@ Adicionar, remover ou comentar linhas é o suficiente para personalizar a lista.
 
 ## Observações técnicas
 
+**Terraform** é instalado pelo tap oficial `hashicorp/tap/terraform`, conforme a
+[documentação da HashiCorp](https://developer.hashicorp.com/terraform/install).
+A fórmula simples `terraform` não está disponível no Homebrew.
+
 **Doppler CLI** é instalado pelo tap oficial `dopplerhq/cli/doppler`, com
 `gnupg` para verificação de assinaturas, conforme a
 [documentação oficial](https://docs.doppler.com/docs/install-cli).
