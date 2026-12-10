@@ -74,7 +74,7 @@ is_cask_installed() {
 is_formula_installed() { brew list --formula 2>/dev/null | grep -qx "$1"; }
 is_cmd()               { command -v "$1" &>/dev/null; }
 is_vscode_ext()        { code --list-extensions 2>/dev/null | grep -qix "$1"; }
-is_npm_pkg()           { npm list -g --depth=0 2>/dev/null | grep -q "$1"; }
+is_npm_pkg()           { npm list -g --depth=0 "$1" &>/dev/null; }
 
 _PROGRESS_CURRENT=0
 _PROGRESS_TOTAL=0
@@ -613,7 +613,7 @@ NPM_ITEMS=(
   "ntl"
   "serverless"
   "vercel"
-  "Wrangler (Cloudflare)|wrangler"
+  "Cloudflare CLI (cf)|cf"
 )
 
 show_npm() {
