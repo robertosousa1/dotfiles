@@ -68,23 +68,30 @@ A lista completa está no próprio script, organizada em seções comentadas.
 
 ### Cloudflare (Workers e R2)
 
-Selecione **Wrangler (Cloudflare)** em **Global NPM Packages** para instalar a CLI globalmente
-via npm. É necessário ter Node.js/npm disponível no terminal; o setup oferece
+Selecione **Cloudflare CLI (cf)** em **Global NPM Packages** para instalar a CLI
+globalmente via `npm install -g cf`. É necessário ter Node.js/npm disponível no terminal; o setup oferece
 nvm e Node.js LTS em **Node.js Ecosystem**.
 
 Após instalar, autentique sua conta e consulte recursos de diferentes projetos
 sem adicionar dependências aos repositórios:
 
 ```bash
-wrangler login
-wrangler r2 bucket list
-wrangler r2 bucket info NOME_DO_BUCKET
-wrangler deployments list --name NOME_DO_WORKER
-wrangler versions list --name NOME_DO_WORKER
+cf auth login
+cf r2 buckets list
+cf r2 buckets get NOME_DO_BUCKET
+cf workers deployments list --worker NOME_DO_WORKER
 ```
 
 Com nvm, os pacotes globais ficam associados à versão ativa do Node; ao trocar
-de versão, pode ser necessário instalar o Wrangler novamente.
+de versão, pode ser necessário instalar o `cf` novamente.
+
+O `cf` exige autenticação própria, mesmo se você já fez login no Wrangler.
+Se não precisar mais da instalação global do Wrangler, remova-a com
+`npm uninstall -g wrangler` na versão do Node em que ela foi instalada.
+
+Referências: [instalação e autenticação](https://developers.cloudflare.com/cf/get-started/),
+[comandos R2](https://developers.cloudflare.com/r2/reference/cli-commands/) e
+[deployments de Workers](https://developers.cloudflare.com/api/workers/deployments/methods/list/).
 
 ## O que exige ação manual
 
