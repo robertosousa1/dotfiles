@@ -345,6 +345,7 @@ APPS_ITEMS=(
   # Font
   "Fira Code (font)|special|font-fira-code"
   # Terminal
+  "age|brew|age"
   "Oh My Zsh + Spaceship theme|special|omz"
 )
 
