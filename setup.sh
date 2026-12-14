@@ -306,6 +306,7 @@ APPS_ITEMS=(
   "Git|brew|git"
   "Git LFS|brew|git-lfs"
   "GitHub CLI|brew|gh"
+  "Gitleaks|brew|gitleaks"
   # Browsers
   "Google Chrome|cask|google-chrome"
   "Brave Browser|cask|brave-browser"
