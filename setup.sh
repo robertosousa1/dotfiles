@@ -333,6 +333,7 @@ APPS_ITEMS=(
   "DataGrip|cask|datagrip"
   # Dev Tools
   "Docker Desktop|cask|docker-desktop"
+  "Chainguard CLI (chainctl)|cask|chainguard-dev/tap/chainctl"
   "Postman|cask|postman"
   "Insomnia|cask|insomnia"
   "MongoDB Compass|cask|mongodb-compass"
@@ -533,7 +534,6 @@ CLOUD_ITEMS=(
   "AWS VPN Client|cask|aws-vpn-client"
   "Terraform|special|terraform"
   "Doppler CLI|special|doppler"
-  "Chainguard CLI (chainctl)|cask|chainguard-dev/tap/chainctl"
   "Helm|brew|helm"
   "Argo CD CLI|brew|argocd"
   "Railway CLI|brew|railway"

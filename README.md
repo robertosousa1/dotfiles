@@ -57,7 +57,7 @@ Ao final, exibe um resumo:
 | Mídia | Spotify |
 | IA / Assistentes | Claude, ChatGPT, Gemini, Grok Bot |
 | Editores / IDEs | VS Code, Android Studio, DataGrip |
-| Ferramentas de dev | Docker, Postman, Insomnia, MongoDB Compass, DevToys |
+| Ferramentas de dev | Docker, Chainguard CLI, Postman, Insomnia, MongoDB Compass, DevToys |
 | CLIs de cloud/infra | AWS CLI, Azure CLI, Terraform, Doppler, Helm, kubectl, Argo CD, Railway |
 | Linguagens / runtimes | nvm, yarn, pnpm, OpenJDK, CocoaPods |
 | Testes mobile | Maestro (E2E para iOS/Android) |
@@ -95,7 +95,7 @@ Referências: [instalação e autenticação](https://developers.cloudflare.com/
 
 ### Chainguard
 
-Selecione **Chainguard CLI (chainctl)** na categoria **Cloud** para instalar
+Selecione **Chainguard CLI (chainctl)** na categoria **Applications**, junto do Docker no bloco **Dev Tools**, para instalar
 a CLI pelo cask oficial `chainguard-dev/tap/chainctl` do Homebrew.
 Após instalar, autentique sua conta:
 
