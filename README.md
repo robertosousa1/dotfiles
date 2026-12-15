@@ -57,7 +57,7 @@ Ao final, exibe um resumo:
 | Mídia | Spotify |
 | IA / Assistentes | Claude, ChatGPT, Gemini, Grok Bot |
 | Editores / IDEs | VS Code, Android Studio, DataGrip |
-| Ferramentas de dev | Docker, Postman, Insomnia, MongoDB Compass, DevToys |
+| Ferramentas de dev | Docker, Chainguard CLI, Postman, Insomnia, MongoDB Compass, DevToys |
 | CLIs de cloud/infra | AWS CLI, Azure CLI, Terraform, Doppler, Helm, kubectl, Argo CD, Railway |
 | Linguagens / runtimes | nvm, yarn, pnpm, OpenJDK, CocoaPods |
 | Testes mobile | Maestro (E2E para iOS/Android) |
@@ -92,6 +92,19 @@ Se não precisar mais da instalação global do Wrangler, remova-a com
 Referências: [instalação e autenticação](https://developers.cloudflare.com/cf/get-started/),
 [comandos R2](https://developers.cloudflare.com/r2/reference/cli-commands/) e
 [deployments de Workers](https://developers.cloudflare.com/api/workers/deployments/methods/list/).
+
+### Chainguard
+
+Selecione **Chainguard CLI (chainctl)** na categoria **Applications**, junto do Docker no bloco **Dev Tools**, para instalar
+a CLI pelo cask oficial `chainguard-dev/tap/chainctl` do Homebrew.
+Após instalar, autentique sua conta:
+
+```bash
+chainctl auth login
+```
+
+Referências: [primeiros passos com chainctl](https://www.chainguard.dev/docs/get-started/getting-started-with-chainctl)
+e [changelog oficial](https://www.chainguard.dev/docs/chainguard/changelog).
 
 ## O que exige ação manual
 

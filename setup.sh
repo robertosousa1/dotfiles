@@ -66,6 +66,7 @@ is_cask_installed() {
     cleanmymac)         is_app_installed "CleanMyMac" ;;
     monitorcontrol)     is_app_installed "MonitorControl" ;;
     aws-vpn-client)     is_app_installed "AWS VPN Client" ;;
+    chainguard-dev/tap/chainctl) brew list --cask 2>/dev/null | grep -qx "chainctl" ;;
     reactotron)         is_app_installed "Reactotron" ;;
     font-fira-code)     brew list --cask 2>/dev/null | grep -qx "font-fira-code" ;;
     *)                  brew list --cask 2>/dev/null | grep -qx "$cask" ;;
@@ -332,6 +333,7 @@ APPS_ITEMS=(
   "DataGrip|cask|datagrip"
   # Dev Tools
   "Docker Desktop|cask|docker-desktop"
+  "Chainguard CLI (chainctl)|cask|chainguard-dev/tap/chainctl"
   "Postman|cask|postman"
   "Insomnia|cask|insomnia"
   "MongoDB Compass|cask|mongodb-compass"
