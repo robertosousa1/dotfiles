@@ -95,7 +95,7 @@ Referências: [instalação e autenticação](https://developers.cloudflare.com/
 
 ### Chainguard
 
-Selecione **Chainguard CLI (chainctl)** na categoria **Applications**, junto do Docker no bloco **Dev Tools**, para instalar
+Selecione **Chainguard CLI** na categoria **Applications**, junto do Docker no bloco **Dev Tools**, para instalar
 a CLI pelo cask oficial `chainguard-dev/tap/chainctl` do Homebrew.
 Após instalar, autentique sua conta:
 

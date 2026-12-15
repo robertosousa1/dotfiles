@@ -333,7 +333,7 @@ APPS_ITEMS=(
   "DataGrip|cask|datagrip"
   # Dev Tools
   "Docker Desktop|cask|docker-desktop"
-  "Chainguard CLI (chainctl)|cask|chainguard-dev/tap/chainctl"
+  "Chainguard CLI|cask|chainguard-dev/tap/chainctl"
   "Postman|cask|postman"
   "Insomnia|cask|insomnia"
   "MongoDB Compass|cask|mongodb-compass"
