@@ -93,6 +93,19 @@ Referências: [instalação e autenticação](https://developers.cloudflare.com/
 [comandos R2](https://developers.cloudflare.com/r2/reference/cli-commands/) e
 [deployments de Workers](https://developers.cloudflare.com/api/workers/deployments/methods/list/).
 
+### Chainguard
+
+Selecione **Chainguard CLI (chainctl)** na categoria **Cloud** para instalar
+a CLI pelo cask oficial `chainguard-dev/tap/chainctl` do Homebrew.
+Após instalar, autentique sua conta:
+
+```bash
+chainctl auth login
+```
+
+Referências: [primeiros passos com chainctl](https://www.chainguard.dev/docs/get-started/getting-started-with-chainctl)
+e [changelog oficial](https://www.chainguard.dev/docs/chainguard/changelog).
+
 ## O que exige ação manual
 
 Alguns itens não podem ser automatizados e aparecem no resumo final como

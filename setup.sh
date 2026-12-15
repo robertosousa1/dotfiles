@@ -66,6 +66,7 @@ is_cask_installed() {
     cleanmymac)         is_app_installed "CleanMyMac" ;;
     monitorcontrol)     is_app_installed "MonitorControl" ;;
     aws-vpn-client)     is_app_installed "AWS VPN Client" ;;
+    chainguard-dev/tap/chainctl) brew list --cask 2>/dev/null | grep -qx "chainctl" ;;
     reactotron)         is_app_installed "Reactotron" ;;
     font-fira-code)     brew list --cask 2>/dev/null | grep -qx "font-fira-code" ;;
     *)                  brew list --cask 2>/dev/null | grep -qx "$cask" ;;
@@ -532,6 +533,7 @@ CLOUD_ITEMS=(
   "AWS VPN Client|cask|aws-vpn-client"
   "Terraform|special|terraform"
   "Doppler CLI|special|doppler"
+  "Chainguard CLI (chainctl)|cask|chainguard-dev/tap/chainctl"
   "Helm|brew|helm"
   "Argo CD CLI|brew|argocd"
   "Railway CLI|brew|railway"
