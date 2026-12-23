@@ -35,10 +35,11 @@ quer instalar (espaço para marcar, enter para confirmar).
 
 Antes de instalar, o script avisa o que exige atenção: downloads grandes,
 pré-requisitos que faltam (como Java para o Maestro) e instaladores que pedem a
-senha do Mac. Nesse último caso, a senha é pedida uma única vez, logo no
-começo. Durante a instalação, cada item mostra um indicador animado, o tempo
-decorrido e a última linha de saída do instalador (por exemplo, o percentual
-do download), para ficar claro que nada travou.
+senha do Mac. Instaladores administrativos executam em primeiro plano, com
+saída visível e solicitação de senha nativa quando necessário. Os demais itens
+mostram um indicador animado, o tempo decorrido e a última linha de saída do
+instalador (por exemplo, o percentual do download). Ambos registram a saída
+no log de instalação.
 
 Ao final, exibe um resumo:
 
