@@ -45,6 +45,7 @@ is_cask_installed() {
     notion)             is_app_installed "Notion" ;;
     obsidian)           is_app_installed "Obsidian" ;;
     spotify)            is_app_installed "Spotify" ;;
+    sony-ps-remote-play) is_app_installed "PS Remote Play" || brew list --cask 2>/dev/null | grep -qx "$cask" ;;
     claude)             is_app_installed "Claude" ;;
     chatgpt)            is_app_installed "ChatGPT" ;;
     google-gemini)      is_app_installed "Gemini" ;;
@@ -154,7 +155,7 @@ _run_install() {
 # Installers that run a .pkg (or sudo) and stop to ask for the Mac password
 _needs_sudo() {
   case "$1" in
-    aws|aws-vpn-client|microsoft-word|microsoft-excel|microsoft-powerpoint|microsoft-outlook|microsoft-teams|onedrive|zoom) return 0 ;;
+    aws|aws-vpn-client|microsoft-word|microsoft-excel|microsoft-powerpoint|microsoft-outlook|microsoft-teams|onedrive|zoom|sony-ps-remote-play) return 0 ;;
     *) return 1 ;;
   esac
 }
@@ -325,8 +326,9 @@ APPS_ITEMS=(
   "OneDrive|cask|onedrive"
   "Notion|cask|notion"
   "Obsidian|cask|obsidian"
-  # Media
+  # Media & Entertainment
   "Spotify|cask|spotify"
+  "PS Remote Play|cask|sony-ps-remote-play"
   # Editors & IDEs
   "Visual Studio Code|cask|visual-studio-code"
   "Android Studio|cask|android-studio"
