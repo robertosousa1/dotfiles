@@ -45,7 +45,7 @@ is_cask_installed() {
     notion)             is_app_installed "Notion" ;;
     obsidian)           is_app_installed "Obsidian" ;;
     spotify)            is_app_installed "Spotify" ;;
-    sony-ps-remote-play) is_app_installed "PS Remote Play" || brew list --cask 2>/dev/null | grep -qx "$cask" ;;
+    sony-ps-remote-play) is_app_installed "PS Remote Play" ;;
     claude)             is_app_installed "Claude" ;;
     chatgpt)            is_app_installed "ChatGPT" ;;
     google-gemini)      is_app_installed "Gemini" ;;
@@ -110,6 +110,40 @@ _last_log_line() {
 
 # Runs the install in the background and shows a spinner, the elapsed time and the
 # installer's latest output, so long downloads don't look frozen
+# Stop descendants before their parent, including nested installer processes.
+_stop_install_tree() {
+  local pid="$1" child
+  for child in $(pgrep -P "$pid" 2>/dev/null); do
+    _stop_install_tree "$child"
+  done
+  kill -TERM "$pid" 2>/dev/null || true
+}
+
+_run_install_interactive() {
+  local name="$1"
+  shift
+  local start=$SECONDS elapsed status
+  _draw_progress "$_PROGRESS_CURRENT" "$_PROGRESS_TOTAL"
+  printf '\n===== %s =====\n' "$name" >> "$_INSTALL_LOG"
+  echo "  Installing $name (interactive installer)..."
+  trap 'exit 130' INT
+  # Keep stdin attached to the terminal; tee preserves output and the log.
+  "$@" 2>&1 | tee -a "$_INSTALL_LOG"
+  status=${PIPESTATUS[0]}
+  trap - INT
+  elapsed=$(( SECONDS - start ))
+  if [ "$status" -eq 130 ]; then
+    exit 130
+  elif [ "$status" -eq 0 ]; then
+    gum style --foreground 46 "  ✅ $name installed in $(printf '%d:%02d' $(( elapsed / 60 )) $(( elapsed % 60 )))"
+    INSTALLED_ITEMS+=("$name")
+  else
+    gum style --foreground 196 "  ❌ $name failed (see $_INSTALL_LOG)"
+    FAILED_ITEMS+=("$name")
+  fi
+  _PROGRESS_CURRENT=$(( _PROGRESS_CURRENT + 1 ))
+}
+
 _run_install() {
   local name="$1"
   shift
@@ -121,7 +155,7 @@ _run_install() {
   "$@" >> "$_INSTALL_LOG" 2>&1 &
   local pid=$!
   # Background jobs ignore ctrl+c in scripts, so stop the install ourselves
-  trap 'pkill -TERM -P "$pid" 2>/dev/null; kill "$pid" 2>/dev/null; _sudo_stop; printf "\r%s[K\n" "$_ESC"; exit 130' INT
+  trap '_stop_install_tree "$pid"; wait "$pid" 2>/dev/null; printf "\r%s[K\n" "$_ESC"; exit 130' INT
 
   local start=$SECONDS frame=0 cols elapsed status line
   cols=$(tput cols 2>/dev/null || echo 80)
@@ -188,20 +222,6 @@ _install_notes() {
   done
 }
 
-_SUDO_KEEPALIVE_PID=""
-
-# Asks for the password once and keeps sudo alive, so installers don't stop mid-progress
-_sudo_start() {
-  sudo -v || return 1
-  ( while kill -0 "$$" 2>/dev/null; do sudo -n true 2>/dev/null; sleep 50; done ) &
-  _SUDO_KEEPALIVE_PID=$!
-}
-
-_sudo_stop() {
-  [ -n "$_SUDO_KEEPALIVE_PID" ] && kill "$_SUDO_KEEPALIVE_PID" 2>/dev/null
-  _SUDO_KEEPALIVE_PID=""
-}
-
 # Shows the notes for the selected entries and asks to continue; returns 1 to cancel
 _confirm_install() {
   local notes entry name type id needs_sudo=false
@@ -223,13 +243,16 @@ _confirm_install() {
 
   if $needs_sudo; then
     echo ""
-    gum style --foreground 240 "Enter your Mac password once so the installers don't stop to ask:"
-    _sudo_start || return 1
+    gum style --foreground 240 "Administrative installers run interactively and may ask for your Mac password."
   fi
 }
 
 do_install_cask() {
-  _run_install "$1" brew install --cask "$2"
+  if _needs_sudo "$2"; then
+    _run_install_interactive "$1" brew install --cask "$2"
+  else
+    _run_install "$1" brew install --cask "$2"
+  fi
 }
 
 do_install_brew() {
@@ -386,7 +409,7 @@ install_app() {
     special)
       case "$id" in
         aws)
-          do_install_cmd "$name" "curl -s 'https://awscli.amazonaws.com/AWSCLIV2.pkg' -o /tmp/AWSCLIV2.pkg && sudo installer -pkg /tmp/AWSCLIV2.pkg -target /" ;;
+          _run_install_interactive "$name" bash -c "curl -fsS 'https://awscli.amazonaws.com/AWSCLIV2.pkg' -o /tmp/AWSCLIV2.pkg && sudo installer -pkg /tmp/AWSCLIV2.pkg -target /" ;;
         doppler)
           do_install_cmd "$name" "brew install gnupg && brew install dopplerhq/cli/doppler" ;;
         terraform)
@@ -495,7 +518,6 @@ show_category() {
     IFS='|' read -r name type id <<< "$entry"
     install_app "$name" "$type" "$id"
   done
-  _sudo_stop
 
   _draw_progress "$_PROGRESS_TOTAL" "$_PROGRESS_TOTAL"
   echo ""
