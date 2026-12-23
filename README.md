@@ -54,7 +54,7 @@ Ao final, exibe um resumo:
 | Navegadores | Chrome, Brave |
 | Comunicação | WhatsApp, Slack, Discord, Zoom, Teams |
 | Produtividade | Word, Excel, PowerPoint, Outlook, OneDrive, Notion, Obsidian |
-| Mídia | Spotify |
+| Mídia e entretenimento | Spotify, PS Remote Play |
 | IA / Assistentes | Claude, ChatGPT, Gemini, Grok Bot |
 | Editores / IDEs | VS Code, Android Studio, DataGrip |
 | Ferramentas de dev | Docker, Chainguard CLI, Postman, Insomnia, MongoDB Compass, DevToys |
